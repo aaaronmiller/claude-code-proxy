@@ -8,6 +8,11 @@ on:
     # Every Sunday at 2 AM UTC
     - cron: '0 2 * * 0'
   workflow_dispatch:  # Manual trigger
+  pull_request:
+    # Exercise the update and tests when they change; no PR is opened on these runs
+    paths:
+      - '.github/workflows/update-compression-deps.yml'
+      - 'compression/scripts/test-compatibility.sh'
 
 jobs:
   update:
@@ -68,7 +73,7 @@ jobs:
           fi
 
       - name: Create Pull Request
-        if: steps.git-check.outputs.changes == 'true'
+        if: steps.git-check.outputs.changes == 'true' && github.event_name != 'pull_request'
         uses: peter-evans/create-pull-request@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
