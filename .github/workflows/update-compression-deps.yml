@@ -18,8 +18,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          # The model-scraper submodule is a private repo that GITHUB_TOKEN
+          # cannot clone, so only the public compression submodules are fetched.
+          submodules: false
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Init compression submodules
+        run: git submodule update --init --recursive compression/headroom compression/rtk
 
       - name: Setup Python
         uses: actions/setup-python@v5
