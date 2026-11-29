@@ -40,16 +40,18 @@ jobs:
         run: |
           cd compression/headroom || exit 0
           git fetch origin
-          git checkout main
-          git pull origin main
+          # Follow the upstream default branch (rtk uses develop, headroom uses main)
+          DEFAULT=$(git remote show origin | sed -n 's/.*HEAD branch: //p')
+          git checkout --detach "origin/$DEFAULT"
           echo "Headroom updated to: $(git rev-parse --short HEAD)"
 
       - name: Update RTK submodule
         run: |
           cd compression/rtk || exit 0
           git fetch origin
-          git checkout main
-          git pull origin main
+          # Follow the upstream default branch (rtk uses develop, headroom uses main)
+          DEFAULT=$(git remote show origin | sed -n 's/.*HEAD branch: //p')
+          git checkout --detach "origin/$DEFAULT"
           echo "RTK updated to: $(git rev-parse --short HEAD)"
 
       - name: Install dependencies
