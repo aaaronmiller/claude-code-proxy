@@ -27,7 +27,7 @@ claude-proxy config set base_url http://localhost:8082
 claude-proxy config set api_key cp_your_api_key_here
 
 # Or login with username/password
-claude-proxy auth login --username admin --password admin123
+claude-proxy auth login --username admin --password EXAMPLE_FAKE_ADMIN_PASSWORD
 ```
 
 ### 2. Query Analytics

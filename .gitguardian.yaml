@@ -1,0 +1,9 @@
+# GitGuardian (ggshield and pre-commit) settings.
+# Values below are approved fake values from the shared list (approved-fake-values.md).
+# Every approved fake secret contains EXAMPLE_FAKE. Never ignore whole paths or detectors here.
+# The GitGuardian dashboard and its emails use a workspace exclusion rule instead (regex: EXAMPLE_FAKE).
+version: 2
+secret:
+  ignored_matches:
+    - name: approved fake value
+      match: "EXAMPLE_FAKE_ADMIN_PASSWORD"
