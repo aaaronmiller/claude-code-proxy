@@ -8,6 +8,11 @@ on:
     # Every Sunday at 2 AM UTC
     - cron: '0 2 * * 0'
   workflow_dispatch:  # Manual trigger
+  pull_request:
+    # Exercise the update and tests when they change; no PR is opened on these runs
+    paths:
+      - '.github/workflows/update-compression-deps.yml'
+      - 'compression/scripts/test-compatibility.sh'
 
 jobs:
   update:
@@ -18,8 +23,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          # The model-scraper submodule is a private repo that GITHUB_TOKEN
+          # cannot clone, so only the public compression submodules are fetched.
+          submodules: false
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Init compression submodules
+        run: git submodule update --init --recursive compression/headroom compression/rtk
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -30,23 +40,26 @@ jobs:
         run: |
           cd compression/headroom || exit 0
           git fetch origin
-          git checkout main
-          git pull origin main
+          # Follow the upstream default branch (rtk uses develop, headroom uses main)
+          DEFAULT=$(git remote show origin | sed -n 's/.*HEAD branch: //p')
+          git checkout --detach "origin/$DEFAULT"
           echo "Headroom updated to: $(git rev-parse --short HEAD)"
 
       - name: Update RTK submodule
         run: |
           cd compression/rtk || exit 0
           git fetch origin
-          git checkout main
-          git pull origin main
+          # Follow the upstream default branch (rtk uses develop, headroom uses main)
+          DEFAULT=$(git remote show origin | sed -n 's/.*HEAD branch: //p')
+          git checkout --detach "origin/$DEFAULT"
           echo "RTK updated to: $(git rev-parse --short HEAD)"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install --user "headroom-ai[ml]"
+          # [proxy] carries the server deps the startup test needs; [ml] pulled ~3 GB of torch/CUDA and no server.
+          pip install --user "headroom-ai[proxy]"
 
       - name: Run compatibility tests
         run: |
@@ -63,7 +76,7 @@ jobs:
           fi
 
       - name: Create Pull Request
-        if: steps.git-check.outputs.changes == 'true'
+        if: steps.git-check.outputs.changes == 'true' && github.event_name != 'pull_request'
         uses: peter-evans/create-pull-request@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
