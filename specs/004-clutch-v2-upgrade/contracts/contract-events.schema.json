@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContractEvent",
+  "description": "Strict event envelope consumed by observability/views/current/readers/events-adapter.ts",
+  "type": "object",
+  "required": [
+    "envelope_version",
+    "producer_id",
+    "producer_epoch",
+    "seq",
+    "source",
+    "machine_id",
+    "occurred_at",
+    "kind",
+    "name",
+    "payload",
+    "rebuilt"
+  ],
+  "properties": {
+    "envelope_version": { "type": "string", "const": "1.0" },
+    "producer_id": { "type": "string", "minLength": 1 },
+    "producer_epoch": { "type": "integer", "minimum": 0 },
+    "seq": { "type": "integer", "minimum": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "machine_id": { "type": "string", "minLength": 1 },
+    "occurred_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "kind": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "payload": { "type": "object" },
+    "rebuilt": { "type": "boolean" },
+    "harness": { "type": "string" },
+    "session_id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "locator": { "type": "string" },
+    "semconv_version": { "type": "string" }
+  },
+  "additionalProperties": false
+}

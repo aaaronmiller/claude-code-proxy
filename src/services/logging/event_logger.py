@@ -29,30 +29,51 @@ Usage:
 
 import json
 import logging
-import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
+from src.core.config_resolver import get_resolver
+
 logger = logging.getLogger(__name__)
 
-_LOG_DIR = Path(os.environ.get("LOGS_DIR", "logs"))
-_EVENTS_FILE = _LOG_DIR / "events.jsonl"
-_MAX_BYTES = int(os.environ.get("EVENTS_LOG_MAX_MB", "20")) * 1024 * 1024
-
 _file_handle = None
+_file_handle_path: Optional[Path] = None
+
+
+def _get_log_dir() -> Path:
+    val = get_resolver().resolve("logs_dir").value
+    return Path(val or "logs")
+
+
+def _get_events_file() -> Path:
+    return _get_log_dir() / "events.jsonl"
+
+
+def _get_max_bytes() -> int:
+    mb = get_resolver().resolve("events_log_max_mb").value
+    return int(mb if mb is not None else 20) * 1024 * 1024
 
 
 def _get_handle():
-    global _file_handle
-    if _file_handle is not None:
+    global _file_handle, _file_handle_path
+    events_file = _get_events_file()
+    if _file_handle is not None and _file_handle_path == events_file:
         return _file_handle
+    if _file_handle is not None:
+        try:
+            _file_handle.close()
+        except Exception:
+            pass
+        _file_handle = None
+        _file_handle_path = None
     try:
-        _LOG_DIR.mkdir(parents=True, exist_ok=True)
-        _file_handle = open(_EVENTS_FILE, "a", encoding="utf-8", buffering=1)
+        events_file.parent.mkdir(parents=True, exist_ok=True)
+        _file_handle = open(events_file, "a", encoding="utf-8", buffering=1)
+        _file_handle_path = events_file
     except Exception as e:
-        logger.warning(f"event_logger: could not open {_EVENTS_FILE}: {e}")
+        logger.warning(f"event_logger: could not open {events_file}: {e}")
     return _file_handle
 
 
@@ -98,7 +119,7 @@ class EventLogger:
         try:
             fh.write(json.dumps(event, separators=(",", ":")) + "\n")
             # Rotate if oversized
-            if _EVENTS_FILE.stat().st_size > _MAX_BYTES:
+            if _get_events_file().stat().st_size > _get_max_bytes():
                 _rotate()
         except Exception:
             pass
@@ -116,13 +137,14 @@ class EventLogger:
             "window_hours": int,
           }
         """
-        if not _EVENTS_FILE.exists():
+        events_file = _get_events_file()
+        if not events_file.exists():
             return {"score": None, "grade": "?", "total_requests": 0, "window_hours": hours}
 
         cutoff = time.time() - hours * 3600
         events = []
         try:
-            with open(_EVENTS_FILE, encoding="utf-8") as f:
+            with open(events_file, encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
                     if not line:
@@ -194,13 +216,15 @@ class EventLogger:
 
 def _rotate():
     """Rename events.jsonl → events.jsonl.1 and start fresh."""
-    global _file_handle
+    global _file_handle, _file_handle_path
     try:
         if _file_handle:
             _file_handle.close()
             _file_handle = None
-        rotated = _EVENTS_FILE.with_suffix(".jsonl.1")
-        _EVENTS_FILE.rename(rotated)
+            _file_handle_path = None
+        events_file = _get_events_file()
+        rotated = events_file.with_suffix(".jsonl.1")
+        events_file.rename(rotated)
     except Exception:
         pass
 

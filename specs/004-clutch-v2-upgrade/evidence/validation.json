@@ -1,0 +1,68 @@
+{
+  "header": "spec-prep validation: specs/004-clutch-v2-upgrade (operation native-preparation)",
+  "valid": true,
+  "checks": [
+    {
+      "name": "separation",
+      "status": "passed",
+      "kind": "agrees",
+      "findings": [
+        "132 token(s) harvested from the derived layer"
+      ]
+    },
+    {
+      "name": "eval-binding",
+      "status": "passed",
+      "kind": "exists",
+      "findings": []
+    },
+    {
+      "name": "testability",
+      "status": "passed",
+      "kind": "agrees",
+      "findings": []
+    },
+    {
+      "name": "identity",
+      "status": "passed",
+      "kind": "agrees",
+      "findings": []
+    },
+    {
+      "name": "drift",
+      "status": "passed",
+      "kind": "agrees",
+      "findings": []
+    },
+    {
+      "name": "continuity",
+      "status": "not_run",
+      "kind": "exists",
+      "findings": [
+        "continuity declared external; cite that system's evidence in the receipt"
+      ],
+      "reason": "continuity declared external; cite that system's evidence in the receipt"
+    },
+    {
+      "name": "honesty",
+      "status": "passed",
+      "kind": "agrees",
+      "findings": []
+    },
+    {
+      "name": "authorship",
+      "status": "passed",
+      "kind": "agrees",
+      "findings": []
+    },
+    {
+      "name": "prior-art",
+      "status": "passed",
+      "kind": "exists",
+      "findings": [
+        "status: done"
+      ]
+    }
+  ],
+  "scope": "Mechanical checks only: semantic fidelity, evaluator isolation and runtime feasibility are not established by this command."
+}

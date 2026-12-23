@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "lifecycle": "specification-prepared",
+  "implementationAuthorized": false,
+  "boundary": "Preparation only: stop before implementation. Implementation requires explicit operator authorization in a fresh session with no parent linkage.",
+  "queue": [],
+  "skill": {
+    "name": "spec-prep",
+    "version": "4.2.1",
+    "sha256": "3f4c1090067080c1696367413973a3145b5dd65c4c5b0bf1bda59a4236ba6963"
+  },
+  "toolchain": {
+    "source": "github/spec-kit",
+    "version": "1.4.5",
+    "fetched_during_run": false
+  },
+  "operationRecord": {
+    "operation": "specification-preparation",
+    "project": "claude-code-proxy",
+    "completed_at": "2026-12-01T08:08:41Z",
+    "skill_version": "4.2.1",
+    "next_operation": "fresh-session-handoff",
+    "native_tools": "present",
+    "native_preparation": "complete",
+    "toolchain": {
+      "source": "github/spec-kit",
+      "version": "1.4.5",
+      "fetched_during_run": false
+    }
+  },
+  "setup": [
+    {
+      "item": "repository",
+      "state": "present",
+      "skipped": true,
+      "provisional": false
+    },
+    {
+      "item": "workbench",
+      "state": "absent",
+      "skipped": true,
+      "provisional": false
+    },
+    {
+      "item": "dossier",
+      "state": "present",
+      "skipped": true,
+      "provisional": false
+    }
+  ],
+  "steps": [
+    {
+      "step": "specification",
+      "inputs": [
+        "specs/004-clutch-v2-upgrade/inputs/requirements.md",
+        "specs/004-clutch-v2-upgrade/inputs/intent.md"
+      ],
+      "originalSources": [
+        "specs/004-clutch-v2-upgrade/sources/prompt-1.txt",
+        "specs/004-clutch-v2-upgrade/sources/prompt-2.txt",
+        "specs/004-clutch-v2-upgrade/sources/prompt-3.txt",
+        "specs/004-clutch-v2-upgrade/sources/prompt-4.txt"
+      ]
+    },
+    {
+      "step": "plan",
+      "inputs": [
+        "specs/004-clutch-v2-upgrade/inputs/design.md",
+        "specs/004-clutch-v2-upgrade/inputs/intent.md"
+      ],
+      "originalSources": [
+        "specs/004-clutch-v2-upgrade/spec.md",
+        ".specify/memory/constitution.md"
+      ]
+    },
+    {
+      "step": "tasks",
+      "inputs": [
+        "specs/004-clutch-v2-upgrade/plan.md",
+        "specs/004-clutch-v2-upgrade/spec.md"
+      ],
+      "originalSources": [
+        "specs/004-clutch-v2-upgrade/contracts/contract-events.schema.json"
+      ]
+    }
+  ],
+  "artifacts": {
+    "intent": {
+      "path": "specs/004-clutch-v2-upgrade/intent.md",
+      "sha256": "a1f4c1b6799e6362551e205aaec972f408c288b61d029ed38dbbd23b7f71e816"
+    },
+    "spec": {
+      "path": "specs/004-clutch-v2-upgrade/spec.md",
+      "sha256": "8285cb9bbb2ba9c76115f085eb9dfa64a55bf247ff2dc650b0700eca7833362e"
+    },
+    "plan": {
+      "path": "specs/004-clutch-v2-upgrade/plan.md",
+      "sha256": "36ecf46f66ca2508ea70a314682595dfce1bd38d72ccedb74b76b217814c2266"
+    },
+    "tasks": {
+      "path": "specs/004-clutch-v2-upgrade/tasks.md",
+      "sha256": "370cb25ecc41ba651866a08f8a7180e62e2e7656ed106f81f5978b3afac4eceb"
+    },
+    "constitution": {
+      "path": ".specify/memory/constitution.md",
+      "sha256": "bf32d8a64fcd1aee0d4265d329bc20e3013346bec4f061d8223d3f919ed4701e"
+    },
+    "handoff": {
+      "path": "reset-handoff.md",
+      "sha256": "d0724b9d991525567d0bd654d3787aac29d2f9591923d13a20dc055545376169"
+    },
+    "instructions": {
+      "path": "AGENTS.md",
+      "sha256": "556ac75628108f301a94d5d3409c79b835c66e6f86009e166176c4f87e676e7b"
+    },
+    "research": {
+      "path": "specs/004-clutch-v2-upgrade/research.md",
+      "sha256": "93519cca22e7672c8a204544631b5f26c1cfc3f75da99cc844b53bcbc4d8a994"
+    },
+    "dataModel": {
+      "path": "specs/004-clutch-v2-upgrade/data-model.md",
+      "sha256": "9da8789a93de64b1dafeb71f4053ee381807d2d4dd130213d91d9b48dd67357b"
+    },
+    "quickstart": {
+      "path": "specs/004-clutch-v2-upgrade/quickstart.md",
+      "sha256": "e0eafce2362f0d09d0d969480e9a49c5607bc5a1f7e0afc9fae1cc76b51759f0"
+    },
+    "traceability": {
+      "path": "specs/004-clutch-v2-upgrade/traceability.md",
+      "sha256": "e7ddbc565459e986efee6a6697625ff2d7e484e6f25b484ba0999fa89b9d7fd3"
+    },
+    "substrate": {
+      "path": "specs/004-clutch-v2-upgrade/substrate.md",
+      "sha256": "76ba5ab6890a24f0fa0e6a4ba594ca4edd1bfa3f4d3df785832fc2ec17fc3857"
+    },
+    "conversionGuide": {
+      "path": "specs/004-clutch-v2-upgrade/inputs/README.md",
+      "sha256": "c8c268615be38cbec9bc3be704975db40bdd91f9cee1d70687c67b2548d7c49d"
+    },
+    "inputRequirements": {
+      "path": "specs/004-clutch-v2-upgrade/inputs/requirements.md",
+      "sha256": "69c81df19f7d1d84406e51cd2bc8cc7bcd4ef328558158d452fda6f7347e66c9"
+    },
+    "inputDesign": {
+      "path": "specs/004-clutch-v2-upgrade/inputs/design.md",
+      "sha256": "36bfa60cbe57a8c7af683d137c8ab0261da49ea75d0c87619e61ef097a7bc4ab"
+    },
+    "inputIntent": {
+      "path": "specs/004-clutch-v2-upgrade/inputs/intent.md",
+      "sha256": "a1f4c1b6799e6362551e205aaec972f408c288b61d029ed38dbbd23b7f71e816"
+    }
+  },
+  "gates": {
+    "constitution": {
+      "status": "passed",
+      "command": "grep -E '^### (I|II|III|IV|V|VI)\\.' .specify/memory/constitution.md",
+      "observedAt": "2026-12-01T08:08:41Z",
+      "evidence": "specs/004-clutch-v2-upgrade/evidence/constitution-check.txt"
+    },
+    "prerequisites": {
+      "status": "passed",
+      "command": "SPECIFY_FEATURE=004-clutch-v2-upgrade bash .specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks",
+      "observedAt": "2026-12-01T08:08:41Z",
+      "evidence": "specs/004-clutch-v2-upgrade/evidence/prerequisites.json"
+    },
+    "analysis": {
+      "status": "passed",
+      "command": "cross-artifact-consistency-and-deliberative-refinement-review",
+      "observedAt": "2026-12-01T08:08:41Z",
+      "evidence": "specs/004-clutch-v2-upgrade/evidence/analysis.md"
+    },
+    "traceability": {
+      "status": "passed",
+      "command": "python3 spec-prep-validate.py specs/004-clutch-v2-upgrade --operation native-preparation --build-root /home/cheta/code/claude-code-proxy --evals /home/cheta/.spec-prep/evals/claude-code-proxy/evals.md --continuity external --evaluator-context none --trace",
+      "observedAt": "2026-12-01T08:08:41Z",
+      "evidence": "specs/004-clutch-v2-upgrade/evidence/traceability-check.txt"
+    },
+    "validation": {
+      "status": "passed",
+      "command": "python3 /home/cheta/.gemini/antigravity-cli/skills/spec-prep/scripts/spec-prep-validate.py specs/004-clutch-v2-upgrade --operation native-preparation --build-root /home/cheta/code/claude-code-proxy --evals /home/cheta/.spec-prep/evals/claude-code-proxy/evals.md --continuity external --evaluator-context none --json",
+      "exitStatus": 0,
+      "observedAt": "2026-12-01T08:08:41Z",
+      "evidence": "specs/004-clutch-v2-upgrade/evidence/validation.json",
+      "checks": [
+        {
+          "name": "separation",
+          "status": "passed",
+          "kind": "agrees",
+          "findings": [
+            "132 token(s) harvested from the derived layer"
+          ]
+        },
+        {
+          "name": "eval-binding",
+          "status": "passed",
+          "kind": "exists",
+          "findings": []
+        },
+        {
+          "name": "testability",
+          "status": "passed",
+          "kind": "agrees",
+          "findings": []
+        },
+        {
+          "name": "identity",
+          "status": "passed",
+          "kind": "agrees",
+          "findings": []
+        },
+        {
+          "name": "drift",
+          "status": "passed",
+          "kind": "agrees",
+          "findings": []
+        },
+        {
+          "name": "continuity",
+          "status": "not_run",
+          "kind": "exists",
+          "findings": [
+            "continuity declared external; cite that system's evidence in the receipt"
+          ],
+          "reason": "continuity declared external; cite that system's evidence in the receipt"
+        },
+        {
+          "name": "honesty",
+          "status": "passed",
+          "kind": "agrees",
+          "findings": []
+        },
+        {
+          "name": "authorship",
+          "status": "passed",
+          "kind": "agrees",
+          "findings": []
+        },
+        {
+          "name": "prior-art",
+          "status": "passed",
+          "kind": "exists",
+          "findings": [
+            "status: done"
+          ]
+        }
+      ]
+    }
+  },
+  "continuity": {
+    "mode": "external",
+    "system": "living-documents",
+    "dossier": "/home/cheta/LIVING_DOCUMENTS/projects/claude-code-proxy"
+  },
+  "handoffRecord": {
+    "packageRevision": "004-clutch-v2-upgrade-v1.1",
+    "hashes": {
+      "specs/004-clutch-v2-upgrade/intent.md": "a1f4c1b6799e6362551e205aaec972f408c288b61d029ed38dbbd23b7f71e816",
+      "specs/004-clutch-v2-upgrade/spec.md": "8285cb9bbb2ba9c76115f085eb9dfa64a55bf247ff2dc650b0700eca7833362e",
+      "specs/004-clutch-v2-upgrade/plan.md": "36ecf46f66ca2508ea70a314682595dfce1bd38d72ccedb74b76b217814c2266",
+      "specs/004-clutch-v2-upgrade/tasks.md": "370cb25ecc41ba651866a08f8a7180e62e2e7656ed106f81f5978b3afac4eceb",
+      ".specify/memory/constitution.md": "bf32d8a64fcd1aee0d4265d329bc20e3013346bec4f061d8223d3f919ed4701e",
+      "reset-handoff.md": "d0724b9d991525567d0bd654d3787aac29d2f9591923d13a20dc055545376169",
+      "AGENTS.md": "556ac75628108f301a94d5d3409c79b835c66e6f86009e166176c4f87e676e7b",
+      "specs/004-clutch-v2-upgrade/research.md": "93519cca22e7672c8a204544631b5f26c1cfc3f75da99cc844b53bcbc4d8a994",
+      "specs/004-clutch-v2-upgrade/data-model.md": "9da8789a93de64b1dafeb71f4053ee381807d2d4dd130213d91d9b48dd67357b",
+      "specs/004-clutch-v2-upgrade/quickstart.md": "e0eafce2362f0d09d0d969480e9a49c5607bc5a1f7e0afc9fae1cc76b51759f0",
+      "specs/004-clutch-v2-upgrade/traceability.md": "e7ddbc565459e986efee6a6697625ff2d7e484e6f25b484ba0999fa89b9d7fd3",
+      "specs/004-clutch-v2-upgrade/substrate.md": "76ba5ab6890a24f0fa0e6a4ba594ca4edd1bfa3f4d3df785832fc2ec17fc3857",
+      "specs/004-clutch-v2-upgrade/inputs/README.md": "c8c268615be38cbec9bc3be704975db40bdd91f9cee1d70687c67b2548d7c49d",
+      "specs/004-clutch-v2-upgrade/inputs/requirements.md": "69c81df19f7d1d84406e51cd2bc8cc7bcd4ef328558158d452fda6f7347e66c9",
+      "specs/004-clutch-v2-upgrade/inputs/design.md": "36bfa60cbe57a8c7af683d137c8ab0261da49ea75d0c87619e61ef097a7bc4ab",
+      "specs/004-clutch-v2-upgrade/inputs/intent.md": "a1f4c1b6799e6362551e205aaec972f408c288b61d029ed38dbbd23b7f71e816"
+    },
+    "constitutionLocation": ".specify/memory/constitution.md",
+    "taskListLocation": "specs/004-clutch-v2-upgrade/tasks.md",
+    "nextTask": "T001",
+    "launchPrompt": {
+      "workingDirectory": "/home/cheta/code/claude-code-proxy",
+      "text": "Work in /home/cheta/code/claude-code-proxy. Read AGENTS.md, .specify/memory/constitution.md, and reset-handoff.md first, verify preparation.json hashes, write fresh-session-ack.md acknowledging this handoff and next task T001, then execute Phase 1 (T001-T002) and Phase 2 (T003-T005) of specs/004-clutch-v2-upgrade/tasks.md, passing each task's declared Gate before ticking it."
+    },
+    "readingOrder": [
+      "AGENTS.md",
+      ".specify/memory/constitution.md",
+      "reset-handoff.md",
+      "specs/004-clutch-v2-upgrade/tasks.md"
+    ],
+    "expectedAcknowledgement": "fresh-session-ack.md with session_id, handoff_hash, next_task: T001, written_by, and linkage_unknown if harness omits parent linkage",
+    "startPaths": [
+      {
+        "kind": "prompt",
+        "description": "Paste the launchPrompt text into a brand-new session in /home/cheta/code/claude-code-proxy"
+      }
+    ],
+    "launchSteps": [
+      "Open a brand-new terminal or harness session in /home/cheta/code/claude-code-proxy with no parent linkage",
+      "Paste launchPrompt.text as the sole initial prompt"
+    ]
+  },
+  "finalMessage": {
+    "text": "Native specification-preparation complete for specs/004-clutch-v2-upgrade; review is optional; process review (specs/004-clutch-v2-upgrade/evidence/analysis.md) and check results (spec-prep-validate.py native-preparation passed, valid: true, 8 passed, 1 external not_run) passed; stopped before implementation at reset-handoff.md.",
+    "documents_location": "specs/004-clutch-v2-upgrade",
+    "review_optional": true,
+    "process_review": "specs/004-clutch-v2-upgrade/evidence/analysis.md",
+    "check_results": "specs/004-clutch-v2-upgrade/evidence/validation.json"
+  }
+}

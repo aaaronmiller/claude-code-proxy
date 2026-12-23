@@ -1,0 +1,7 @@
+=== 1. Constitution heading extraction ===
+### I. Existing Research Before Building (NON-NEGOTIABLE)
+### II. Synthesis Verification
+### III. Safe Destructive Operations (NON-NEGOTIABLE)
+### IV. Changelog Discipline
+### V. Progressive Disclosure
+### VI. Single Source of Truth for Configuration

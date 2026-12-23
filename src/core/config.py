@@ -69,6 +69,19 @@ class Config:
 
     log_tier = ConfigField("log_tier")
     logs_dir = ConfigField("logs_dir")
+    events_log_max_mb = ConfigField("events_log_max_mb", int)
+    contract_events_path = ConfigField("contract_events_path")
+    gateway_vocabulary_file = ConfigField("gateway_vocabulary_file")
+    response_store_ttl_s = ConfigField("response_store_ttl_s", int)
+    headroom_cache_prefix_lock = ConfigField(
+        "headroom_cache_prefix_lock",
+        lambda v: str(v).lower() in ("true", "1", "yes") if v is not None else True,
+    )
+    headroom_min_free_vram_mb = ConfigField("headroom_min_free_vram_mb", int)
+    litellm_leaf_enabled = ConfigField(
+        "litellm_leaf_enabled",
+        lambda v: str(v).lower() in ("true", "1", "yes") if v is not None else False,
+    )
     log_max_size_mb = ConfigField("log_max_size_mb", int)
     log_retention_days = ConfigField("log_retention_days", int)
     track_usage = ConfigField(

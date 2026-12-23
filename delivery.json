@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "operation": "native-preparation",
+  "implementationAuthorized": false,
+  "operationRecord": {
+    "operation": "specification-preparation",
+    "project": "claude-code-proxy",
+    "completed_at": "2026-12-01T08:08:41Z",
+    "skill_version": "4.2.1",
+    "next_operation": "fresh-session-handoff"
+  },
+  "workstreams": [
+    {
+      "id": "clutch-v2-upgrade",
+      "buildRoot": ".",
+      "inputRoot": "specs/004-clutch-v2-upgrade/inputs",
+      "featureRoot": "specs/004-clutch-v2-upgrade",
+      "receipt": "preparation.json",
+      "inputs": {
+        "requirements": "requirements.md",
+        "design": "design.md",
+        "intent": "intent.md"
+      },
+      "sourceMap": "intent.md#source-disposition",
+      "conversionGuide": "specs/004-clutch-v2-upgrade/inputs/README.md",
+      "nextOperation": "await-implementation-authorization",
+      "priorArt": {
+        "status": "done",
+        "record": "intent.md#prior-art",
+        "searches": [
+          "Gemini API thoughtSignature tool call functionCall multi-turn 400 error requirements 2026",
+          "Gemini CLI custom base URL environment variable GOOGLE_GEMINI_BASE_URL proxy 2026",
+          "OpenAI Codex CLI previous_response_id OR store: false custom proxy /v1/responses 2026",
+          "GitHub API inspection of fuergaosi233/claude-code-proxy, 1rgs/claude-code-proxy, musistudio/claude-code-router, kaitranntt/ccs, BerriAI/litellm"
+        ],
+        "closestProjects": [
+          "BerriAI/litellm",
+          "kaitranntt/ccs",
+          "musistudio/claude-code-router",
+          "ai-gateway (local stack sibling)"
+        ],
+        "verdict": "extend"
+      },
+      "supporting": [
+        {
+          "path": "../sources/prompt-1.txt",
+          "role": "evidence",
+          "why": "Verbatim operator prompt PROMPT-1"
+        },
+        {
+          "path": "../sources/prompt-2.txt",
+          "role": "evidence",
+          "why": "Verbatim operator prompt PROMPT-2"
+        },
+        {
+          "path": "../sources/prompt-3.txt",
+          "role": "evidence",
+          "why": "Verbatim operator prompt PROMPT-3"
+        },
+        {
+          "path": "../sources/prompt-4.txt",
+          "role": "evidence",
+          "why": "Verbatim operator prompt PROMPT-4"
+        },
+        {
+          "path": "../evidence/validation.json",
+          "role": "evidence",
+          "why": "Native spec-prep validation output"
+        }
+      ],
+      "governance": {
+        "constitution": ".specify/memory/constitution.md",
+        "instructions": "AGENTS.md",
+        "handoff": "reset-handoff.md"
+      },
+      "deliverySummary": {
+        "confidence": {
+          "score": 0.91,
+          "subThresholdDimensions": [
+            "agy outbound endpoint override (OQ-3)"
+          ]
+        },
+        "substrateLevel": {
+          "level": "S2",
+          "boundary": "Pre-locked contracts (Anthropic/Responses/Gemini/ContractEvent/ConfigResolver); live-resolved model-scan snapshot, local GPU VRAM, global key store, and vocabulary file"
+        },
+        "derivedDecisions": [
+          "Fix scripts/xx set -e crashes, route p->:8787 (Headroom) vs b->:8082 (bypass), fix agy & codex exec, add omp/jcode/gemini",
+          "Enforce byte-immutable prompt-cache prefix locking in Headroom with GPU VRAM guard and LAN relay",
+          "Emit ai-gateway-compatible ContractEvent (events.ndjson) + 6-kind read-only routing API for observability/views/current",
+          "Add local ResponseChainStore for Codex /v1/responses, Gemini AI Studio ingress with thoughtSignature round-trip, Gemma system folding, and leaf litellm transport"
+        ],
+        "openQuestions": [
+          "OQ-1: Keep crosstalk/fusion inside Clutch or extract?",
+          "OQ-2: Repair minimal web-ui or retire for Textual TUI + unified observability?",
+          "OQ-3: Choose agy outbound interception mechanism (proxy, future flag, or worker delegation)"
+        ],
+        "priorArt": "Surveyed LiteLLM, CCS, CCR, upstream claude-code-proxy, and local ai-gateway (117/127 built); verdict: extend Clutch as minimal masterplan-aligned bridge.",
+        "priorArtState": "done",
+        "refinement": "Completed 2 full Deliberative Refinement passes: Pass 1 V(5,3,1) Structured Review (protocols, harnesses, caching) and Pass 2 V(7,3,1) Expert Council (ai-gateway coexistence, observability, config parity).",
+        "checkOutput": "spec-prep-validate.py native-preparation exited 0 (valid: true); check-prerequisites.sh exited 0."
+      }
+    }
+  ]
+}

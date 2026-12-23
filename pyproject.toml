@@ -49,6 +49,7 @@ dependencies = [
 [project.optional-dependencies]
 scrape = ["camoufox", "crawl4ai", "playwright"]
 graphql = ["strawberry-graphql"]
+litellm = ["litellm"]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",

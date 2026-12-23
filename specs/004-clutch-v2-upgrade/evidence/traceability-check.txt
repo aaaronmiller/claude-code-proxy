@@ -1,0 +1,34 @@
+spec-prep validation: specs/004-clutch-v2-upgrade (operation native-preparation)
+  separation    passed   (agrees)
+      - 132 token(s) harvested from the derived layer
+  eval-binding  passed   (exists)
+  testability   passed   (agrees)
+  identity      passed   (agrees)
+  drift         passed   (agrees)
+  continuity    not_run  (exists)
+      - continuity declared external; cite that system's evidence in the receipt
+  honesty       passed   (agrees)
+  authorship    passed   (agrees)
+  prior-art     passed   (exists)
+      - status: done
+
+RESULT: PASSED (0 of 9 checks failed). Mechanical checks only: semantic fidelity, evaluator isolation and runtime feasibility are not established by this command.
+
+| Clause | Eval | Traces to | Derived citations |
+|---|---|---|---|
+| FR-001 | EVAL-001 | - | 8 |
+| FR-002 | EVAL-002 | - | 5 |
+| FR-003 | EVAL-003 | - | 6 |
+| FR-004 | EVAL-004 | - | 5 |
+| FR-005 | EVAL-005 | - | 5 |
+| FR-006 | EVAL-006 | - | 5 |
+| FR-007 | EVAL-007 | - | 4 |
+| FR-008 | EVAL-008 | - | 7 |
+| FR-009 | EVAL-009 | - | 5 |
+| FR-010 | EVAL-010 | - | 5 |
+| FR-011 | EVAL-011 | - | 6 |
+| FR-012 | EVAL-012 | - | 6 |
+| FR-013 | EVAL-013 | - | 6 |
+| FR-014 | EVAL-014 | - | 7 |
+| FR-015 | EVAL-015 | - | 7 |
+| FR-016 | EVAL-016 | - | 9 |

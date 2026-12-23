@@ -71,6 +71,10 @@ SETTINGS: List[Setting] = [
     Setting("MAX_RETRIES", int, 2, "Max upstream retries before cascade", "server",
             cli_flag="--max-retries", tui_widget="number", web_component="number",
             min_val=0, max_val=10),
+    Setting("RESPONSE_STORE_TTL_S", int, 86400,
+            "TTL in seconds for local /v1/responses previous_response_id chain entries", "server",
+            cli_flag="--response-store-ttl-s", tui_widget="number", web_component="number",
+            units="seconds", min_val=60, max_val=604800),
 
     # ════════════════════════════════════════════════════════════════════════
     # GROUP: models
@@ -124,6 +128,10 @@ SETTINGS: List[Setting] = [
     Setting("OPENROUTER_FALLBACK_MODELS", str, "",
             "Dynamic OpenRouter fallback pool (comma-separated)", "models",
             cli_flag="--or-fallbacks", tui_widget="textarea", web_component="textarea"),
+    Setting("LITELLM_LEAF_ENABLED", bool, False,
+            "Enable optional leaf litellm.acompletion transport for non-OpenAI provider prefixes",
+            "models", cli_flag="--litellm-leaf-enabled", tui_widget="toggle",
+            web_component="switch"),
 
     # ════════════════════════════════════════════════════════════════════════
     # GROUP: fusion
@@ -307,6 +315,14 @@ SETTINGS: List[Setting] = [
     Setting("TOKEN_COUNT_CACHE_SIZE", int, 512,
             "LRU cache slots for tiktoken encoding results", "compression",
             cli_flag="--token-cache-size", tui_widget="number", web_component="number"),
+    Setting("HEADROOM_CACHE_PREFIX_LOCK", bool, True,
+            "Lock prompt-cache prefixes byte-for-byte in Headroom compression",
+            "compression", cli_flag="--headroom-cache-prefix-lock", tui_widget="toggle",
+            web_component="switch"),
+    Setting("HEADROOM_MIN_FREE_VRAM_MB", int, 2048,
+            "Minimum free GPU VRAM (MB) required before Headroom loads local LLM shaping",
+            "compression", cli_flag="--headroom-min-free-vram-mb", tui_widget="number",
+            web_component="number", units="MB", min_val=0, max_val=131072),
 
     # ════════════════════════════════════════════════════════════════════════
     # GROUP: local_gpu
@@ -375,6 +391,17 @@ SETTINGS: List[Setting] = [
             "Suppress full traffic logging even at LOG_LEVEL=debug. For debug Python logs WITHOUT the heavy traffic dump.",
             "logging",
             cli_flag="--debug-traffic-quiet", tui_widget="toggle", web_component="switch"),
+    Setting("LOGS_DIR", str, "logs", "Directory for structured event and proxy logs", "logging",
+            cli_flag="--logs-dir", tui_widget="input", web_component="input"),
+    Setting("EVENTS_LOG_MAX_MB", int, 20, "Max size of events.jsonl before rotation", "logging",
+            cli_flag="--events-log-max-mb", tui_widget="number", web_component="number", units="MB",
+            min_val=1, max_val=1024),
+    Setting("CONTRACT_EVENTS_PATH", str, "logs/events.ndjson",
+            "Path to masterplan-compatible ContractEvent NDJSON log", "logging",
+            cli_flag="--contract-events-path", tui_widget="input", web_component="input"),
+    Setting("GATEWAY_VOCABULARY_FILE", str, "",
+            "Optional path to gateway vocabulary file for ContractEvent kinds", "logging",
+            cli_flag="--gateway-vocabulary-file", tui_widget="input", web_component="input"),
 
     # ════════════════════════════════════════════════════════════════════════
     # GROUP: watchdog

@@ -136,7 +136,32 @@ class ConfigResolver:
             "toolcall_auto_route": "true",
             "toolcall_max_retries": 2,
         }
-        # Map ConfigField attr -> uppercase env var alias (case-fold to upper).
+        # Register every setting from config_manifest.SETTINGS first so ConfigResolver
+        # maintains 100% manifest parity (FR-008) with authoritative types and defaults.
+        try:
+            from src.core.config_manifest import SETTINGS as _MANIFEST_SETTINGS
+
+            for s in _MANIFEST_SETTINGS:
+                fp = s.env_var.lower()
+                self.register_schema(
+                    fp,
+                    FieldSchema(
+                        type=s.type,
+                        default=s.default,
+                        is_secret=bool(s.secret),
+                        description=s.description,
+                    ),
+                )
+                for layer in (ConfigLayer.SHELL_ENV, ConfigLayer.DOTENV):
+                    if (
+                        s.env_var in self._layers[layer]
+                        and fp not in self._layers[layer]
+                    ):
+                        self._layers[layer][fp] = self._layers[layer][s.env_var]
+        except Exception:
+            pass
+
+        # Map remaining ConfigField attrs -> uppercase env var alias (case-fold to upper).
         try:
             from src.core.config import ConfigField as _CF
             from src.core.config import Config
@@ -145,25 +170,26 @@ class ConfigResolver:
                 if not isinstance(attr, _CF):
                     continue
                 fp = attr.field_path
-                typ = str
-                if attr.cast is int:
-                    typ = int
-                elif attr.cast is bool:
-                    typ = bool
-                elif attr.cast is float:
-                    typ = float
-                is_secret = ("api_key" in fp) or (
-                    fp in ("proxy_auth_key", "anthropic_api_key_legacy")
-                )
-                default = FIELD_DEFAULTS.get(fp)
-                self.register_schema(
-                    fp,
-                    FieldSchema(
-                        type=typ,
-                        default=default,
-                        is_secret=is_secret,
-                    ),
-                )
+                if fp not in self._schemas:
+                    typ = str
+                    if attr.cast is int:
+                        typ = int
+                    elif attr.cast is bool:
+                        typ = bool
+                    elif attr.cast is float:
+                        typ = float
+                    is_secret = ("api_key" in fp) or (
+                        fp in ("proxy_auth_key", "anthropic_api_key_legacy")
+                    )
+                    default = FIELD_DEFAULTS.get(fp)
+                    self.register_schema(
+                        fp,
+                        FieldSchema(
+                            type=typ,
+                            default=default,
+                            is_secret=is_secret,
+                        ),
+                    )
                 # Bridge uppercase env value into the lowercase field path
                 upper = fp.upper()
                 for layer in (ConfigLayer.SHELL_ENV, ConfigLayer.DOTENV):

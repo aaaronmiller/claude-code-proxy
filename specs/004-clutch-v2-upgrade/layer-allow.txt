@@ -1,0 +1,2 @@
+004-clutch-v2-upgrade  # spec.md header: native Spec Kit Feature Branch identifier required by template
+claude-code-proxy  # intent.md Sources & Source disposition: target repository directory name from user prompt

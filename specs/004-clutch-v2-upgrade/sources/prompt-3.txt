@@ -1,0 +1,9 @@
+Okay, here is what I want. I want a minimal upgrade of the current Cloud Code Proxy project, Clutch, to bring it up to basic functionality. I want to replace it with the master plan. For observability, we did a lot of work on the dashboards today, so I would like to integrate the output data from Clutch into the current observability pattern so that we can view all the data there.
+
+I also want to examine the Cloud Code Proxy and its launching pattern. We have a launching pattern that uses a set of key combinations: a two‑letter combination followed by three other combinations, which designate various functions such as turning headroom on or off and enabling pass‑through on gateways. I want to confirm that this pattern is fully functional so that we can use a single alias or a couple of keys for launching and deploying all of our systems.
+
+The headroom and RTK components have issues related to the usage of caching systems. We need to ensure that when they reduce our tokens, they do not affect caching. If they do not affect caching, they should remain enabled and be standardized.
+
+We should also use local GPUs where available to host the more complex features of headroom, not just the basic programmatic ones. We want the LLM routing and shaping features of headroom as well. Please incorporate all of this into the requirements, design, and intent files. Let me know if you encounter any issues locating the intent data in living documents.
+
+Finally, explain the unification plan for the three different services we are currently running on separate ports. How can we unify them so they run on the same port with the same living‑documents version, look the same, and function as a single system? I would like to be able to move between systems without the overhead of maintaining three separate node instances.
